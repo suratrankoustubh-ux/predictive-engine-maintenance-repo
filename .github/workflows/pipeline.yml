@@ -1,0 +1,42 @@
+name: Predictive Engine Maintenance Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Checkout Code
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+
+      # Install Dependencies
+      - name: Install Requirements
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Validate App
+      - name: Validate Streamlit App
+        run: |
+          python -m py_compile app/app.py
+
+      # Load Model (FIXED SAFE VERSION)
+      - name: Load Model from Hugging Face
+        run: |
+          python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='koustubhsuratran/predictive-engine-maintenance-model', filename='models/best_model.joblib'); print('Model loaded successfully')"
+
+      # Pipeline Complete
+      - name: Done
+        run: echo "Pipeline executed successfully"
