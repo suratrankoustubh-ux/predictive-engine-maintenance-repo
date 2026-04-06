@@ -82,3 +82,4 @@ if st.button("Predict"):
 
         except Exception as e:
             st.error(f"Prediction error: {e}")
+            
